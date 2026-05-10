@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Создаю современные сайты для бизнеса">
+<title>Milana Dev — Сайты для бизнеса</title>
+<style>
+/* ── RESET ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  background-color: #FDFAF6;
+  color: #1C1917;
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── NAV ── */
+nav {
+position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+padding: 0 24px; height: 64px;
+display: flex; align-items: center; justify-content: space-between;
+background-color: rgba(253,250,246,0.92);
+-webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
+border-bottom: 1px solid rgba(224,213,197,0.5);
+}
+.logo {
+width: 36px; height: 36px; border-radius: 10px;
+background-color: #1C1917;
+display: flex; align-items: center; justify-content: center;
+cursor: pointer; user-select: none; flex-shrink: 0;
+-webkit-tap-highlight-color: transparent;
+}
+.logo svg { width: 18px; height: 18px; display: block; }
+.nav-links { display: flex; gap: 32px; align-items: center; }
+.nav-links a {
+font-size: 14px; color: #4A4440; text-decoration: none;
+letter-spacing: 0.02em; transition: color 0.2s;
+}
+.nav-links a:hover { color: #8B6F4E; }
+.nav-cta {
+background-color: #1C1917 !important;
+color: #FDFAF6 !important;
+padding: 9px 20px; border-radius: 100px;
+font-size: 13px !important; font-weight: 500;
+letter-spacing: 0.03em;
+transition: background-color 0.2s !important;
+}
+.nav-cta:hover { background-color: #8B6F4E !important; }
+
+/* ── HERO ── */
+.hero {
+min-height: 100vh;
+display: flex; flex-direction: column;
+align-items: center; justify-content: center;
+text-align: center; padding: 120px 24px 80px;
+position: relative; overflow: hidden;
+}
+.hero::before {
+content: ‘’; position: absolute;
+top: -200px; left: 50%; transform: translateX(-50%);
+width: 800px; height: 800px;
+background: radial-gradient(ellipse at center, rgba(168,136,106,0.12) 0%, rgba(224,213,197,0.08) 50%, transparent 70%);
+pointer-events: none;
+}
+.hero-eyebrow {
+display: inline-flex; align-items: center; gap: 8px;
+background-color: #EDE5D8; border: 1px solid #E0D5C5;
+border-radius: 100px; padding: 6px 16px;
+font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase;
+color: #8B6F4E; font-weight: 500; margin-bottom: 32px;
+animation: fadeUp 0.7s ease both;
+}
+.hero-eyebrow::before {
+content: ‘’; width: 6px; height: 6px;
+border-radius: 50%; background-color: #8B6F4E; flex-shrink: 0;
+}
+.hero h1 {
+font-family: Georgia, ‘Times New Roman’, serif;
+font-size: clamp(30px, 5vw, 64px);
+line-height: 1.1; letter-spacing: -0.02em;
+color: #1C1917; max-width: 800px; font-weight: normal;
+animation: fadeUp 0.7s 0.1s ease both; margin-bottom: 24px;
+}
+.hero h1 em { font-style: italic; color: #8B6F4E; }
+.hero-sub {
+font-size: clamp(14px, 1.8vw, 17px); color: #7A706A;
+max-width: 560px; line-height: 1.7;
+animation: fadeUp 0.7s 0.2s ease both; margin-bottom: 12px;
+}
+.hero-micro {
+font-size: 13px; color: #9C9189; letter-spacing: 0.02em;
+animation: fadeUp 0.7s 0.3s ease both; margin-bottom: 40px;
+}
+.hero-btns {
+display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;
+animation: fadeUp 0.7s 0.4s ease both;
+}
+.hero-scroll {
+margin-top: 60px; animation: fadeUp 0.7s 0.6s ease both;
+display: flex; flex-direction: column; align-items: center; gap: 8px;
+}
+.scroll-line {
+width: 1px; height: 48px;
+background: linear-gradient(to bottom, #E0D5C5, transparent);
+animation: scrollPulse 2s ease-in-out infinite;
+}
+.scroll-label { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #9C9189; }
+
+/* ── BUTTONS ── */
+.btn-primary {
+display: inline-flex; align-items: center; gap: 8px;
+background-color: #1C1917; color: #FDFAF6 !important;
+padding: 15px 32px; border-radius: 100px;
+font-size: 15px; font-weight: 500; font-family: inherit;
+text-decoration: none !important; letter-spacing: 0.02em;
+border: none; cursor: pointer;
+transition: background-color 0.25s, transform 0.25s, box-shadow 0.25s;
+-webkit-tap-highlight-color: transparent;
+}
+.btn-primary:hover {
+background-color: #8B6F4E;
+transform: translateY(-2px);
+box-shadow: 0 8px 24px rgba(139,111,78,0.3);
+}
+.btn-secondary {
+display: inline-flex; align-items: center; gap: 8px;
+background-color: transparent; color: #1C1917 !important;
+padding: 14px 32px; border-radius: 100px;
+font-size: 15px; font-weight: 400; font-family: inherit;
+text-decoration: none !important; letter-spacing: 0.02em;
+border: 1.5px solid #E0D5C5; cursor: pointer;
+transition: border-color 0.25s, background-color 0.25s, transform 0.25s;
+-webkit-tap-highlight-color: transparent;
+}
+.btn-secondary:hover {
+border-color: #8B6F4E; background-color: #F5EFE6;
+transform: translateY(-2px);
+}
+
+/* ── SECTIONS ── */
+section { padding: 100px 24px; }
+.container { max-width: 1080px; margin: 0 auto; }
+.section-label {
+display: block; font-size: 11px; letter-spacing: 0.12em;
+text-transform: uppercase; color: #8B6F4E; font-weight: 500; margin-bottom: 16px;
+}
+.section-title {
+font-family: Georgia, ‘Times New Roman’, serif;
+font-size: clamp(26px, 3.8vw, 46px); line-height: 1.15; letter-spacing: -0.02em;
+color: #1C1917; font-weight: normal; margin-bottom: 16px;
+}
+.section-title em { font-style: italic; color: #8B6F4E; }
+.section-desc { font-size: 17px; color: #7A706A; max-width: 520px; line-height: 1.7; }
+
+/* ── PAIN ── */
+.pain-section { background-color: #F5EFE6; }
+.pain-grid {
+display: grid; grid-template-columns: 1fr 1fr;
+gap: 16px; margin-top: 56px;
+}
+.pain-card {
+background-color: #FDFCFB; border: 1px solid #E0D5C5;
+border-radius: 20px; padding: 28px 24px;
+display: flex; gap: 16px; align-items: flex-start;
+transition: transform 0.25s, box-shadow 0.25s;
+}
+.pain-card:hover { transform: translateY(-3px); box-shadow: 0 8px 40px rgba(28,25,23,0.08); }
+.pain-card:first-child { grid-column: 1 / -1; }
+.pain-icon {
+width: 36px; height: 36px; border-radius: 10px;
+background-color: #EDE5D8; display: flex; align-items: center;
+justify-content: center; flex-shrink: 0; font-size: 16px;
+}
+.pain-card p { font-size: 16px; color: #4A4440; line-height: 1.55; padding-top: 6px; }
+
+/* ── SOLUTION ── */
+.solution-grid {
+display: grid; grid-template-columns: repeat(3, 1fr);
+gap: 20px; margin-top: 56px;
+}
+.sol-card {
+background-color: #F5EFE6; border-radius: 20px; padding: 32px 28px;
+border: 1px solid transparent;
+transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+}
+.sol-card:hover {
+transform: translateY(-4px);
+box-shadow: 0 20px 60px rgba(28,25,23,0.12);
+border-color: #E0D5C5;
+}
+.sol-num {
+font-family: Georgia, serif; font-size: 48px; color: #E0D5C5;
+line-height: 1; margin-bottom: 20px; font-style: italic;
+}
+.sol-card h3 { font-size: 16px; font-weight: 600; color: #1C1917; margin-bottom: 10px; line-height: 1.4; }
+.sol-card p { font-size: 14px; color: #7A706A; line-height: 1.6; }
+
+/* ── PROCESS ── */
+.process-section { background-color: #1C1917; color: #FDFAF6; }
+.process-section .section-label { color: #A8886A; }
+.process-section .section-title { color: #FDFAF6; }
+.process-section .section-desc { color: #C4BBB1; }
+.steps { margin-top: 64px; display: flex; flex-direction: column; }
+.step {
+display: flex; gap: 32px; align-items: flex-start;
+padding: 32px 0; border-bottom: 1px solid rgba(224,213,197,0.1);
+}
+.step:last-child { border-bottom: none; }
+.step-num {
+font-family: Georgia, serif; font-size: 13px; color: #A8886A;
+letter-spacing: 0.05em; min-width: 32px; padding-top: 3px;
+}
+.step-bar {
+width: 2px; background: linear-gradient(to bottom, #8B6F4E, transparent);
+align-self: stretch; flex-shrink: 0; border-radius: 2px; margin-left: 15px;
+}
+.step-content h3 { font-size: 18px; font-weight: 500; color: #FDFAF6; margin-bottom: 8px; }
+.step-content p { font-size: 14px; color: rgba(196,187,177,0.8); line-height: 1.6; max-width: 540px; }
+
+/* Nav buttons */
+/* ── PORTFOLIO CAROUSEL ── */
+.carousel-wrap { margin-top: 48px; }
+.carousel-outer {
+overflow: hidden;
+border-radius: 20px;
+cursor: grab;
+}
+.carousel-outer:active { cursor: grabbing; }
+.carousel-track {
+display: flex;
+gap: 20px;
+transition: transform 0.42s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+will-change: transform;
+}
+.carousel-track.no-transition { transition: none; }
+
+/* Each card */
+.case-card {
+flex: 0 0 300px;
+height: 420px;
+border-radius: 20px;
+overflow: hidden;
+position: relative;
+box-shadow: 0 8px 32px rgba(28,25,23,0.12);
+transition: transform 0.3s, box-shadow 0.3s;
+background-color: #EDE5D8;
+}
+.case-card:hover {
+transform: translateY(-4px);
+box-shadow: 0 16px 48px rgba(28,25,23,0.18);
+}
+
+/* Gradient fallback per card (shown when img not loaded) */
+.case-card.c1 { background: linear-gradient(135deg,#0f1b3a 0%,#1a3a6e 100%); }
+.case-card.c2 { background: linear-gradient(135deg,#2a1f1a 0%,#4a2f25 100%); }
+.case-card.c3 { background: linear-gradient(135deg,#e8ddd0 0%,#d4c5b2 100%); }
+.case-card.c4 { background: linear-gradient(135deg,#ede8e0 0%,#d9cfc4 100%); }
+.case-card.c5 { background: linear-gradient(135deg,#f0ebe3 0%,#ddd4c8 100%); }
+.case-card.c6 { background: linear-gradient(135deg,#2d1a4a 0%,#6b3fa0 100%); }
+.case-card.c7 { background: linear-gradient(135deg,#0e1a2e 0%,#1e3a5f 100%); }
+
+.case-card img {
+position: absolute;
+top: 0; left: 0;
+width: 100%; height: 100%;
+object-fit: cover;
+object-position: top;
+display: block;
+}
+/* Hide broken images gracefully */
+.case-card img[src=””],
+.case-card img:not([src]) { display: none; }
+
+.case-label {
+position: absolute;
+bottom: 0; left: 0; right: 0;
+padding: 48px 20px 20px;
+background: linear-gradient(to top, rgba(10,10,10,0.85) 0%, transparent 100%);
+}
+.case-label-num {
+font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+color: rgba(255,255,255,0.6); margin-bottom: 4px;
+}
+.case-label-title {
+font-size: 15px; font-weight: 500; color: #fff; line-height: 1.35;
+}
+
+/* Controls */
+.carousel-controls {
+display: flex; align-items: center; justify-content: center;
+gap: 16px; margin-top: 24px;
+}
+.carousel-btn {
+width: 44px; height: 44px; border-radius: 50%;
+background-color: #FDFCFB; border: 1.5px solid #E0D5C5;
+display: flex; align-items: center; justify-content: center;
+cursor: pointer; font-size: 16px; color: #1C1917;
+transition: background-color 0.2s, border-color 0.2s, transform 0.15s;
+-webkit-tap-highlight-color: transparent;
+user-select: none;
+}
+.carousel-btn:hover { background-color: #1C1917; color: #FDFAF6; border-color: #1C1917; }
+.carousel-btn:active { transform: scale(0.93); }
+.carousel-btn:disabled { opacity: 0.3; pointer-events: none; }
+
+.carousel-dots { display: flex; gap: 8px; align-items: center; }
+.dot {
+width: 7px; height: 7px; border-radius: 50%;
+background-color: #E0D5C5;
+transition: background-color 0.2s, width 0.25s, border-radius 0.25s;
+cursor: pointer; flex-shrink: 0;
+}
+.dot.active { background-color: #8B6F4E; width: 22px; border-radius: 4px; }
+
+@media (max-width: 768px) {
+.case-card { flex: 0 0 260px; height: 360px; }
+.carousel-btn { width: 40px; height: 40px; font-size: 14px; }
+}
+
+/* ── WHY ME ── */
+.why-section { background-color: #F5EFE6; }
+.why-inner {
+background-color: #FDFCFB; border-radius: 48px; padding: 64px;
+display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center;
+box-shadow: 0 8px 40px rgba(28,25,23,0.08);
+}
+.why-quote {
+font-family: Georgia, serif; font-size: clamp(17px, 2vw, 23px);
+line-height: 1.55; color: #1C1917; font-style: italic;
+letter-spacing: -0.01em; position: relative; padding-left: 8px;
+}
+.why-quote::before {
+content: ‘\201C’; font-size: 80px; color: #E0D5C5;
+position: absolute; top: -20px; left: -20px;
+font-family: Georgia, serif; line-height: 1;
+}
+.why-tags { display: flex; flex-direction: column; gap: 14px; }
+.why-tag {
+display: flex; align-items: center; gap: 14px;
+padding: 16px 20px; background-color: #F5EFE6;
+border-radius: 12px; border: 1px solid #EDE5D8;
+transition: border-color 0.2s, transform 0.2s;
+}
+.why-tag:hover { border-color: #A8886A; transform: translateX(4px); }
+.why-tag-icon {
+width: 32px; height: 32px; border-radius: 8px; background-color: #EDE5D8;
+display: flex; align-items: center; justify-content: center;
+font-size: 14px; flex-shrink: 0;
+}
+.why-tag p { font-size: 14px; color: #4A4440; line-height: 1.4; }
+
+/* ── FOR WHO ── */
+.forwhom-grid {
+margin-top: 56px; display: grid;
+grid-template-columns: repeat(2, 1fr); gap: 16px;
+}
+.forwhom-card {
+background-color: #FDFCFB; border: 1px solid #EDE5D8;
+border-radius: 20px; padding: 28px;
+display: flex; gap: 16px; align-items: flex-start;
+transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+.forwhom-card:hover {
+transform: translateY(-3px);
+box-shadow: 0 8px 40px rgba(28,25,23,0.08);
+border-color: #A8886A;
+}
+.fw-icon {
+font-size: 24px; width: 44px; height: 44px;
+background-color: #F5EFE6; border-radius: 12px;
+display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.fw-text h3 { font-size: 15px; font-weight: 600; color: #1C1917; margin-bottom: 6px; }
+.fw-text p { font-size: 13px; color: #7A706A; line-height: 1.55; }
+
+/* ── FAQ ── */
+.faq-list {
+margin-top: 56px; display: flex; flex-direction: column; max-width: 720px;
+}
+.faq-item { border-bottom: 1px solid #EDE5D8; overflow: hidden; }
+.faq-q {
+display: flex; justify-content: space-between; align-items: center;
+padding: 24px 0; cursor: pointer; gap: 16px;
+-webkit-tap-highlight-color: transparent; user-select: none;
+}
+.faq-q span {
+font-size: 16px; font-weight: 500; color: #1C1917;
+transition: color 0.2s; line-height: 1.4;
+}
+.faq-q:hover span { color: #8B6F4E; }
+.faq-arrow {
+width: 28px; height: 28px; border-radius: 50%;
+background-color: #EDE5D8; display: flex; align-items: center;
+justify-content: center; flex-shrink: 0; font-size: 12px;
+color: #4A4440; transition: transform 0.3s, background-color 0.2s;
+}
+.faq-item.open .faq-arrow {
+transform: rotate(180deg); background-color: #8B6F4E; color: #fff;
+}
+.faq-a { max-height: 0; overflow: hidden; transition: max-height 0.35s ease; }
+.faq-a-inner { padding-bottom: 24px; font-size: 15px; color: #7A706A; line-height: 1.7; }
+.faq-item.open .faq-a { max-height: 300px; }
+
+/* ── CTA ── */
+.cta-section {
+background-color: #1C1917; text-align: center;
+padding: 120px 24px; position: relative; overflow: hidden;
+}
+.cta-section::before {
+content: ‘’; position: absolute;
+top: 50%; left: 50%; transform: translate(-50%, -50%);
+width: 600px; height: 600px;
+background: radial-gradient(ellipse at center, rgba(139,111,78,0.2) 0%, transparent 60%);
+pointer-events: none;
+}
+.cta-inner { position: relative; z-index: 1; }
+.cta-section h2 {
+font-family: Georgia, serif; font-size: clamp(28px, 4.5vw, 52px);
+color: #FDFAF6; font-weight: normal; letter-spacing: -0.02em;
+line-height: 1.15; max-width: 680px; margin: 0 auto 20px;
+}
+.cta-section h2 em { font-style: italic; color: #A8886A; }
+.cta-section > .cta-inner > p {
+color: #C4BBB1; font-size: 17px; line-height: 1.7;
+max-width: 480px; margin: 0 auto 44px;
+}
+.cta-btns {
+display: flex; gap: 12px;
+justify-content: center; flex-wrap: wrap;
+}
+.btn-white {
+display: inline-flex; align-items: center;
+background-color: #FDFAF6; color: #1C1917 !important;
+padding: 16px 36px; border-radius: 100px;
+font-size: 15px; font-weight: 600; font-family: inherit;
+text-decoration: none !important; letter-spacing: 0.01em;
+border: none; cursor: pointer;
+transition: transform 0.25s, box-shadow 0.25s;
+-webkit-tap-highlight-color: transparent;
+}
+.btn-white:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(253,250,246,0.2); }
+.btn-outline-white {
+display: inline-flex; align-items: center;
+background-color: transparent; color: #FDFAF6 !important;
+padding: 15px 36px; border-radius: 100px;
+font-size: 15px; font-weight: 400; font-family: inherit;
+text-decoration: none !important;
+border: 1.5px solid rgba(253,250,246,0.35); letter-spacing: 0.01em;
+cursor: pointer;
+transition: border-color 0.25s, background-color 0.25s, transform 0.25s;
+-webkit-tap-highlight-color: transparent;
+}
+.btn-outline-white:hover {
+border-color: #A8886A; background-color: rgba(139,111,78,0.15);
+transform: translateY(-2px);
+}
+
+/* ── FOOTER ── */
+footer {
+background-color: #1C1917;
+border-top: 1px solid rgba(224,213,197,0.08);
+padding: 40px 24px;
+}
+.footer-inner {
+max-width: 1080px; margin: 0 auto;
+display: flex; justify-content: space-between; align-items: center;
+flex-wrap: wrap; gap: 16px;
+}
+.footer-mark {
+width: 32px; height: 32px; border-radius: 9px;
+background-color: rgba(253,250,246,0.08);
+display: flex; align-items: center; justify-content: center;
+}
+.footer-mark svg { width: 16px; height: 16px; display: block; }
+.footer-links { display: flex; gap: 24px; }
+.footer-links a {
+font-size: 13px; color: #9C9189; text-decoration: none;
+letter-spacing: 0.04em; transition: color 0.2s;
+}
+.footer-links a:hover { color: #A8886A; }
+.footer-copy { font-size: 12px; color: rgba(156,145,137,0.6); letter-spacing: 0.03em; }
+
+/* ── ADMIN ── */
+.admin-overlay {
+display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+background-color: rgba(28,25,23,0.65);
+-webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+z-index: 999; align-items: center; justify-content: center;
+}
+.admin-overlay.active { display: flex; }
+.admin-panel {
+background-color: #FDFCFB; border-radius: 32px; padding: 40px;
+width: 90%; max-width: 440px;
+box-shadow: 0 20px 60px rgba(28,25,23,0.12);
+}
+.admin-panel h2 {
+font-family: Georgia, serif; font-size: 22px;
+color: #1C1917; margin-bottom: 6px; font-weight: normal;
+}
+.admin-sub { font-size: 13px; color: #7A706A; margin-bottom: 28px; }
+.admin-field { margin-bottom: 16px; }
+.admin-field label {
+display: block; font-size: 12px; font-weight: 600;
+letter-spacing: 0.06em; text-transform: uppercase;
+color: #7A706A; margin-bottom: 6px;
+}
+.admin-field input {
+width: 100%; padding: 12px 16px;
+border: 1.5px solid #EDE5D8; border-radius: 12px;
+font-size: 14px; font-family: inherit; color: #1C1917;
+background-color: #FDFAF6; outline: none;
+transition: border-color 0.2s; -webkit-appearance: none; appearance: none;
+}
+.admin-field input:focus { border-color: #8B6F4E; }
+.admin-actions { display: flex; gap: 10px; margin-top: 28px; }
+.admin-save {
+background-color: #1C1917; color: #FDFAF6; border: none;
+padding: 12px 28px; border-radius: 100px; font-size: 14px;
+font-weight: 500; font-family: inherit; cursor: pointer;
+transition: background-color 0.2s;
+}
+.admin-save:hover { background-color: #8B6F4E; }
+.admin-close-btn {
+background-color: #F5EFE6; color: #4A4440; border: none;
+padding: 12px 24px; border-radius: 100px; font-size: 14px;
+font-family: inherit; cursor: pointer; transition: background-color 0.2s;
+}
+.admin-close-btn:hover { background-color: #EDE5D8; }
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+from { opacity: 0; transform: translateY(20px); }
+to   { opacity: 1; transform: none; }
+}
+@keyframes scrollPulse {
+0%, 100% { opacity: 0.4; }
+50%       { opacity: 1; }
+}
+
+/* ── REVEAL — only active when .js-ready on <html> ── */
+html.js-ready .reveal {
+opacity: 0;
+transform: translateY(24px);
+transition: opacity 0.6s ease, transform 0.6s ease;
+}
+html.js-ready .reveal.visible {
+opacity: 1;
+transform: none;
+}
+
+/* ── MOBILE ── */
+@media (max-width: 768px) {
+nav { padding: 0 16px; }
+.nav-links { display: none; }
+section { padding: 64px 16px; }
+.hero-scroll { display: none; }
+.pain-grid { grid-template-columns: 1fr; }
+.pain-card:first-child { grid-column: 1; }
+.pain-card { padding: 20px; }
+.solution-grid { grid-template-columns: 1fr; }
+.why-inner {
+grid-template-columns: 1fr; padding: 32px 24px;
+gap: 32px; border-radius: 32px;
+}
+.why-quote { font-size: 17px; }
+.why-quote::before { font-size: 56px; top: -10px; left: -10px; }
+.forwhom-grid { grid-template-columns: 1fr; }
+.footer-inner { flex-direction: column; align-items: flex-start; }
+.footer-links { flex-wrap: wrap; gap: 16px; }
+.cta-section { padding: 80px 16px; }
+}
+@media (min-width: 769px) and (max-width: 1024px) {
+.solution-grid { grid-template-columns: repeat(2, 1fr); }
+.why-inner { padding: 48px; gap: 40px; }
+}
+</style>
+
+</head>
+<body>
+
+<!-- NAV -->
+
+<nav>
+  <div class="logo" id="adminTrigger">
+    <svg viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="2" y="2" width="6" height="6" rx="1.5" fill="#FDFAF6"/>
+      <rect x="10" y="2" width="6" height="6" rx="1.5" fill="#A8886A"/>
+      <rect x="2" y="10" width="6" height="6" rx="1.5" fill="#A8886A"/>
+      <rect x="10" y="10" width="6" height="6" rx="1.5" fill="#FDFAF6"/>
+    </svg>
+  </div>
+  <div class="nav-links">
+    <a href="#pain">&#1057;&#1080;&#1090;&#1091;&#1072;&#1094;&#1080;&#1103;</a>
+    <a href="#process">&#1055;&#1088;&#1086;&#1094;&#1077;&#1089;&#1089;</a>
+    <a href="#portfolio">&#1056;&#1072;&#1073;&#1086;&#1090;&#1099;</a>
+    <a href="#faq">FAQ</a>
+    <a href="https://wa.me/79637983813?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D1%85%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%20%D1%81%D0%B0%D0%B9%D1%82"
+       id="navWa" class="nav-cta" target="_blank" rel="noopener">
+      &#1054;&#1073;&#1089;&#1091;&#1076;&#1080;&#1090;&#1100; &#1087;&#1088;&#1086;&#1077;&#1082;&#1090;
+    </a>
+  </div>
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+  <div class="hero-eyebrow">&#1042;&#1077;&#1073;-&#1088;&#1072;&#1079;&#1088;&#1072;&#1073;&#1086;&#1090;&#1082;&#1072; &#1076;&#1083;&#1103; &#1073;&#1080;&#1079;&#1085;&#1077;&#1089;&#1072;</div>
+  <h1>&#1042;&#1072;&#1096; &#1089;&#1072;&#1081;&#1090; &#1076;&#1086;&#1083;&#1078;&#1077;&#1085; &#1087;&#1086;&#1084;&#1086;&#1075;&#1072;&#1090;&#1100; &#1082;&#1083;&#1080;&#1077;&#1085;&#1090;&#1091; <em>&#1074;&#1099;&#1073;&#1088;&#1072;&#1090;&#1100; &#1080;&#1084;&#1077;&#1085;&#1085;&#1086; &#1074;&#1072;&#1089;</em></h1>
+  <p class="hero-sub">&#1057;&#1086;&#1079;&#1076;&#1072;&#1102; &#1089;&#1086;&#1074;&#1088;&#1077;&#1084;&#1077;&#1085;&#1085;&#1099;&#1077; &#1089;&#1072;&#1081;&#1090;&#1099; &#1076;&#1083;&#1103; &#1101;&#1082;&#1089;&#1087;&#1077;&#1088;&#1090;&#1086;&#1074;, &#1089;&#1072;&#1083;&#1086;&#1085;&#1086;&#1074; &#1080; &#1073;&#1080;&#1079;&#1085;&#1077;&#1089;-&#1091;&#1089;&#1083;&#1091;&#1075;, &#1082;&#1086;&#1090;&#1086;&#1088;&#1099;&#1077; &#1074;&#1099;&#1079;&#1099;&#1074;&#1072;&#1102;&#1090; &#1076;&#1086;&#1074;&#1077;&#1088;&#1080;&#1077;, &#1087;&#1086;&#1076;&#1095;&#1077;&#1088;&#1082;&#1080;&#1074;&#1072;&#1102;&#1090; &#1087;&#1088;&#1086;&#1092;&#1077;&#1089;&#1089;&#1080;&#1086;&#1085;&#1072;&#1083;&#1080;&#1079;&#1084; &#1080; &#1087;&#1088;&#1080;&#1074;&#1086;&#1076;&#1103;&#1090; &#1082;&#1083;&#1080;&#1077;&#1085;&#1090;&#1086;&#1074;</p>
+  <p class="hero-micro">&#1050;&#1083;&#1080;&#1077;&#1085;&#1090; &#1092;&#1086;&#1088;&#1084;&#1080;&#1088;&#1091;&#1077;&#1090; &#1084;&#1085;&#1077;&#1085;&#1080;&#1077; &#1086; &#1074;&#1072;&#1096;&#1077;&#1084; &#1073;&#1080;&#1079;&#1085;&#1077;&#1089;&#1077; &#1079;&#1072; &#1087;&#1077;&#1088;&#1074;&#1099;&#1077; &#1089;&#1077;&#1082;&#1091;&#1085;&#1076;&#1099;</p>
+  <div class="hero-btns">
+    <a href="https://wa.me/79637983813?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D1%85%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%20%D1%81%D0%B0%D0%B9%D1%82"
+       id="heroWa" class="btn-primary" target="_blank" rel="noopener">
+      &#1054;&#1073;&#1089;&#1091;&#1076;&#1080;&#1090;&#1100; &#1087;&#1088;&#1086;&#1077;&#1082;&#1090; &#8594;
+    </a>
+    <a href="#portfolio" class="btn-secondary">&#1055;&#1086;&#1089;&#1084;&#1086;&#1090;&#1088;&#1077;&#1090;&#1100; &#1088;&#1072;&#1073;&#1086;&#1090;&#1099;</a>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span class="scroll-label">&#1057;&#1084;&#1086;&#1090;&#1088;&#1077;&#1090;&#1100;</span>
+  </div>
+</section>
+
+<!-- PAIN -->
+
+<section class="pain-section" id="pain">
+  <div class="container">
+    <p class="section-label reveal">&#1055;&#1088;&#1086;&#1073;&#1083;&#1077;&#1084;&#1072;</p>
+    <h2 class="section-title reveal">&#1063;&#1090;&#1086; &#1087;&#1088;&#1086;&#1080;&#1089;&#1093;&#1086;&#1076;&#1080;&#1090; <em>&#1073;&#1077;&#1079; &#1089;&#1072;&#1081;&#1090;&#1072;</em></h2>
+    <div class="pain-grid">
+      <div class="pain-card reveal"><div class="pain-icon">&#128269;</div><p>&#1050;&#1083;&#1080;&#1077;&#1085;&#1090;&#1091; &#1089;&#1083;&#1086;&#1078;&#1085;&#1086; &#1073;&#1099;&#1089;&#1090;&#1088;&#1086; &#1087;&#1086;&#1085;&#1103;&#1090;&#1100;, &#1087;&#1086;&#1095;&#1077;&#1084;&#1091; &#1080;&#1084;&#1077;&#1085;&#1085;&#1086; &#1074;&#1099; &#8212; &#1086;&#1085; &#1090;&#1077;&#1088;&#1103;&#1077;&#1090;&#1089;&#1103; &#1089;&#1088;&#1077;&#1076;&#1080; &#1082;&#1086;&#1085;&#1082;&#1091;&#1088;&#1077;&#1085;&#1090;&#1086;&#1074;</p></div>
+      <div class="pain-card reveal"><div class="pain-icon">&#128247;</div><p>&#1050;&#1083;&#1080;&#1077;&#1085;&#1090; &#1085;&#1077; &#1074;&#1080;&#1076;&#1080;&#1090; &#1074;&#1089;&#1102; &#1082;&#1072;&#1088;&#1090;&#1080;&#1085;&#1091; &#1089;&#1088;&#1072;&#1079;&#1091; &#8212; &#1080; &#1084;&#1086;&#1078;&#1077;&#1090; &#1091;&#1081;&#1090;&#1080;</p></div>
+      <div class="pain-card reveal"><div class="pain-icon">&#128196;</div><p>&#1053;&#1077;&#1090; &#1091;&#1076;&#1086;&#1073;&#1085;&#1086;&#1075;&#1086; &#1084;&#1077;&#1089;&#1090;&#1072;, &#1075;&#1076;&#1077; &#1089;&#1086;&#1073;&#1088;&#1072;&#1085;&#1099; &#1091;&#1089;&#1083;&#1091;&#1075;&#1080; &#1080; &#1087;&#1088;&#1080;&#1084;&#1077;&#1088;&#1099; &#1088;&#1072;&#1073;&#1086;&#1090;</p></div>
+      <div class="pain-card reveal"><div class="pain-icon">&#9200;</div><p>&#1056;&#1077;&#1096;&#1077;&#1085;&#1080;&#1077; &#1086; &#1079;&#1072;&#1087;&#1080;&#1089;&#1080; &#1087;&#1088;&#1080;&#1085;&#1080;&#1084;&#1072;&#1077;&#1090;&#1089;&#1103; &#1076;&#1086;&#1083;&#1100;&#1096;&#1077;, &#1095;&#1077;&#1084; &#1084;&#1086;&#1075;&#1083;&#1086; &#1073;&#1099;</p></div>
+      <div class="pain-card reveal"><div class="pain-icon">&#128561;</div><p>&#1063;&#1072;&#1089;&#1090;&#1100; &#1082;&#1083;&#1080;&#1077;&#1085;&#1090;&#1086;&#1074; &#1087;&#1088;&#1086;&#1089;&#1090;&#1086; &#1085;&#1077; &#1076;&#1086;&#1093;&#1086;&#1076;&#1080;&#1090; &#1076;&#1086; &#1079;&#1072;&#1103;&#1074;&#1082;&#1080;</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTION -->
+
+<section id="solution">
+  <div class="container">
+    <p class="section-label reveal">&#1056;&#1077;&#1096;&#1077;&#1085;&#1080;&#1077;</p>
+    <h2 class="section-title reveal">&#1057; &#1089;&#1072;&#1081;&#1090;&#1086;&#1084; &#1074;&#1089;&#1105; <em>&#1080;&#1085;&#1072;&#1095;&#1077;</em></h2>
+    <p class="section-desc reveal">&#1050;&#1072;&#1078;&#1076;&#1099;&#1081; &#1101;&#1083;&#1077;&#1084;&#1077;&#1085;&#1090; &#1089;&#1072;&#1081;&#1090;&#1072; &#1088;&#1072;&#1073;&#1086;&#1090;&#1072;&#1077;&#1090; &#1085;&#1072; &#1090;&#1086;, &#1095;&#1090;&#1086;&#1073;&#1099; &#1082;&#1083;&#1080;&#1077;&#1085;&#1090; &#1087;&#1088;&#1080;&#1085;&#1103;&#1083; &#1088;&#1077;&#1096;&#1077;&#1085;&#1080;&#1077; &#1073;&#1099;&#1089;&#1090;&#1088;&#1077;&#1077;.</p>
+    <div class="solution-grid">
+      <div class="sol-card reveal"><div class="sol-num">01</div><h3>&#1055;&#1091;&#1090;&#1100; &#1086;&#1090; &#1080;&#1085;&#1090;&#1077;&#1088;&#1077;&#1089;&#1072; &#1076;&#1086; &#1079;&#1072;&#1103;&#1074;&#1082;&#1080;</h3><p>&#1057;&#1090;&#1072;&#1085;&#1086;&#1074;&#1080;&#1090;&#1089;&#1103; &#1087;&#1086;&#1085;&#1103;&#1090;&#1085;&#1099;&#1084; &#1080; &#1082;&#1086;&#1088;&#1086;&#1090;&#1082;&#1080;&#1084; &#8212; &#1073;&#1077;&#1079; &#1083;&#1080;&#1096;&#1085;&#1080;&#1093; &#1096;&#1072;&#1075;&#1086;&#1074;</p></div>
+      <div class="sol-card reveal"><div class="sol-num">02</div><h3>&#1042;&#1089;&#1102; &#1080;&#1085;&#1092;&#1086;&#1088;&#1084;&#1072;&#1094;&#1080;&#1102; &#1074; &#1086;&#1076;&#1085;&#1086;&#1084; &#1084;&#1077;&#1089;&#1090;&#1077;</h3><p>&#1059;&#1089;&#1083;&#1091;&#1075;&#1080;, &#1088;&#1072;&#1073;&#1086;&#1090;&#1099;, &#1082;&#1086;&#1085;&#1090;&#1072;&#1082;&#1090;&#1099; &#8212; &#1085;&#1080;&#1095;&#1077;&#1075;&#1086; &#1085;&#1077; &#1085;&#1091;&#1078;&#1085;&#1086; &#1080;&#1089;&#1082;&#1072;&#1090;&#1100;</p></div>
+      <div class="sol-card reveal"><div class="sol-num">03</div><h3>&#1059;&#1074;&#1077;&#1088;&#1077;&#1085;&#1085;&#1099;&#1081; &#1074;&#1085;&#1077;&#1096;&#1085;&#1080;&#1081; &#1074;&#1080;&#1076;</h3><p>&#1042;&#1072;&#1096; &#1073;&#1080;&#1079;&#1085;&#1077;&#1089; &#1074;&#1099;&#1075;&#1083;&#1103;&#1076;&#1080;&#1090; &#1087;&#1088;&#1086;&#1092;&#1077;&#1089;&#1089;&#1080;&#1086;&#1085;&#1072;&#1083;&#1100;&#1085;&#1086; &#1089; &#1087;&#1077;&#1088;&#1074;&#1086;&#1075;&#1086; &#1074;&#1079;&#1075;&#1083;&#1103;&#1076;&#1072;</p></div>
+      <div class="sol-card reveal"><div class="sol-num">04</div><h3>&#1041;&#1086;&#1083;&#1100;&#1096;&#1077; &#1079;&#1072;&#1103;&#1074;&#1086;&#1082;</h3><p>&#1051;&#1102;&#1076;&#1080; &#1076;&#1086;&#1093;&#1086;&#1076;&#1103;&#1090; &#1076;&#1086; &#1079;&#1072;&#1087;&#1080;&#1089;&#1080; &#1080; &#1085;&#1077; &#1090;&#1077;&#1088;&#1103;&#1102;&#1090;&#1089;&#1103; &#1087;&#1086; &#1087;&#1091;&#1090;&#1080;</p></div>
+      <div class="sol-card reveal"><div class="sol-num">05</div><h3>&#1071;&#1089;&#1085;&#1072;&#1103; &#1094;&#1077;&#1085;&#1085;&#1086;&#1089;&#1090;&#1100;</h3><p>&#1050;&#1083;&#1080;&#1077;&#1085;&#1090; &#1089;&#1088;&#1072;&#1079;&#1091; &#1087;&#1086;&#1085;&#1080;&#1084;&#1072;&#1077;&#1090;, &#1095;&#1077;&#1084; &#1074;&#1099; &#1079;&#1072;&#1085;&#1080;&#1084;&#1072;&#1077;&#1090;&#1077;&#1089;&#1100; &#1080; &#1074; &#1095;&#1077;&#1084; &#1074;&#1072;&#1096;&#1072; &#1094;&#1077;&#1085;&#1085;&#1086;&#1089;&#1090;&#1100;</p></div>
+      <div class="sol-card reveal"><div class="sol-num">06</div><h3>&#1055;&#1086;&#1088;&#1103;&#1076;&#1086;&#1082; &#1074;&#1084;&#1077;&#1089;&#1090;&#1086; &#1087;&#1077;&#1088;&#1077;&#1087;&#1080;&#1089;&#1082;&#1080;</h3><p>&#1053;&#1077; &#1085;&#1091;&#1078;&#1085;&#1086; &#1086;&#1073;&#1098;&#1103;&#1089;&#1085;&#1103;&#1090;&#1100; &#1086;&#1076;&#1085;&#1086; &#1080; &#1090;&#1086; &#1078;&#1077; &#1089;&#1085;&#1086;&#1074;&#1072; &#1080; &#1089;&#1085;&#1086;&#1074;&#1072;</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+
+<section class="process-section" id="process">
+  <div class="container">
+    <p class="section-label reveal">&#1055;&#1088;&#1086;&#1094;&#1077;&#1089;&#1089;</p>
+    <h2 class="section-title reveal">&#1050;&#1072;&#1082; &#1084;&#1099; <em>&#1088;&#1072;&#1073;&#1086;&#1090;&#1072;&#1077;&#1084;</em></h2>
+    <p class="section-desc reveal">&#1054;&#1090; &#1087;&#1077;&#1088;&#1074;&#1086;&#1075;&#1086; &#1086;&#1073;&#1097;&#1077;&#1085;&#1080;&#1103; &#1076;&#1086; &#1075;&#1086;&#1090;&#1086;&#1074;&#1086;&#1075;&#1086; &#1089;&#1072;&#1081;&#1090;&#1072; &#8212; &#1074;&#1089;&#1105; &#1087;&#1088;&#1086;&#1089;&#1090;&#1086; &#1080; &#1087;&#1086;&#1085;&#1103;&#1090;&#1085;&#1086;.</p>
+    <div class="steps reveal">
+      <div class="step"><span class="step-num">01</span><div class="step-bar"></div><div class="step-content"><h3>&#1047;&#1072;&#1103;&#1074;&#1082;&#1072;</h3><p>&#1042;&#1099; &#1086;&#1089;&#1090;&#1072;&#1074;&#1083;&#1103;&#1077;&#1090;&#1077; &#1079;&#1072;&#1103;&#1074;&#1082;&#1091; &#1091;&#1076;&#1086;&#1073;&#1085;&#1099;&#1084; &#1089;&#1087;&#1086;&#1089;&#1086;&#1073;&#1086;&#1084;</p></div></div>
+      <div class="step"><span class="step-num">02</span><div class="step-bar"></div><div class="step-content"><h3>&#1047;&#1085;&#1072;&#1082;&#1086;&#1084;&#1089;&#1090;&#1074;&#1086;</h3><p>&#1057;&#1074;&#1103;&#1079;&#1099;&#1074;&#1072;&#1102;&#1089;&#1100; &#1089; &#1074;&#1072;&#1084;&#1080; &#1080; &#1086;&#1073;&#1089;&#1091;&#1078;&#1076;&#1072;&#1077;&#1084; &#1074;&#1072;&#1096; &#1073;&#1080;&#1079;&#1085;&#1077;&#1089; &#1080; &#1074;&#1089;&#1077; &#1076;&#1077;&#1090;&#1072;&#1083;&#1080;</p></div></div>
+      <div class="step"><span class="step-num">03</span><div class="step-bar"></div><div class="step-content"><h3>&#1040;&#1085;&#1072;&#1083;&#1080;&#1079;</h3><p>&#1048;&#1079;&#1091;&#1095;&#1072;&#1077;&#1084; &#1074;&#1072;&#1096;&#1091; &#1072;&#1091;&#1076;&#1080;&#1090;&#1086;&#1088;&#1080;&#1102;, &#1095;&#1090;&#1086;&#1073;&#1099; &#1087;&#1086;&#1085;&#1103;&#1090;&#1100;, &#1095;&#1090;&#1086; &#1074;&#1072;&#1078;&#1085;&#1086; &#1074;&#1072;&#1096;&#1080;&#1084; &#1082;&#1083;&#1080;&#1077;&#1085;&#1090;&#1072;&#1084;</p></div></div>
+      <div class="step"><span class="step-num">04</span><div class="step-bar"></div><div class="step-content"><h3>&#1057;&#1090;&#1088;&#1091;&#1082;&#1090;&#1091;&#1088;&#1072;</h3><p>&#1055;&#1088;&#1086;&#1088;&#1072;&#1073;&#1072;&#1090;&#1099;&#1074;&#1072;&#1077;&#1084; &#1089;&#1090;&#1088;&#1091;&#1082;&#1090;&#1091;&#1088;&#1091; &#1089;&#1072;&#1081;&#1090;&#1072; &#1087;&#1086;&#1076; &#1074;&#1072;&#1096;&#1080;&#1093; &#1082;&#1083;&#1080;&#1077;&#1085;&#1090;&#1086;&#1074;</p></div></div>
+      <div class="step"><span class="step-num">05</span><div class="step-bar"></div><div class="step-content"><h3>&#1044;&#1080;&#1079;&#1072;&#1081;&#1085; &#1080; &#1088;&#1072;&#1079;&#1088;&#1072;&#1073;&#1086;&#1090;&#1082;&#1072;</h3><p>&#1044;&#1077;&#1083;&#1072;&#1077;&#1084; &#1076;&#1080;&#1079;&#1072;&#1081;&#1085; &#1080; &#1089;&#1086;&#1073;&#1080;&#1088;&#1072;&#1077;&#1084; &#1089;&#1072;&#1081;&#1090;</p></div></div>
+      <div class="step"><span class="step-num">06</span><div class="step-bar"></div><div class="step-content"><h3>&#1043;&#1086;&#1090;&#1086;&#1074;&#1086;</h3><p>&#1042;&#1099; &#1087;&#1086;&#1083;&#1091;&#1095;&#1072;&#1077;&#1090;&#1077; &#1075;&#1086;&#1090;&#1086;&#1074;&#1099;&#1081; &#1089;&#1072;&#1081;&#1090;, &#1087;&#1086;&#1083;&#1085;&#1086;&#1089;&#1090;&#1100;&#1102; &#1075;&#1086;&#1090;&#1086;&#1074;&#1099;&#1081; &#1082; &#1088;&#1072;&#1073;&#1086;&#1090;&#1077;</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+
+<section id="portfolio">
+  <div class="container">
+    <p class="section-label reveal">ПОРТФОЛИО</p>
+    <h2 class="section-title reveal">Мои <em>работы</em></h2>
+    <div class="carousel-wrap reveal" id="carouselWrap">
+      <div class="carousel-outer" id="carouselOuter">
+        <div class="carousel-track" id="carouselTrack">
+          <!-- Cards injected by JS -->
+        </div>
+      </div>
+      <div class="carousel-controls">
+        <button class="carousel-btn" id="prevBtn" aria-label="Назад">&#8592;</button>
+        <div class="carousel-dots" id="carouselDots"></div>
+        <button class="carousel-btn" id="nextBtn" aria-label="Вперёд">&#8594;</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY ME -->
+
+<section class="why-section">
+  <div class="container">
+    <p class="section-label reveal">&#1055;&#1086;&#1095;&#1077;&#1084;&#1091; &#1103;</p>
+    <h2 class="section-title reveal">&#1055;&#1086;&#1076;&#1093;&#1086;&#1076; &#1082; <em>&#1088;&#1072;&#1073;&#1086;&#1090;&#1077;</em></h2>
+    <div class="why-inner reveal">
+      <div class="why-quote">
+        &#1050;&#1072;&#1078;&#1076;&#1099;&#1081; &#1089;&#1072;&#1081;&#1090; &#1087;&#1088;&#1086;&#1076;&#1091;&#1084;&#1072;&#1085; &#1090;&#1072;&#1082;, &#1095;&#1090;&#1086;&#1073;&#1099; &#1073;&#1099;&#1090;&#1100; &#1087;&#1086;&#1085;&#1103;&#1090;&#1085;&#1099;&#1084; &#1076;&#1083;&#1103; &#1082;&#1083;&#1080;&#1077;&#1085;&#1090;&#1072; &#1080; &#1087;&#1086;&#1083;&#1077;&#1079;&#1085;&#1099;&#1084; &#1076;&#1083;&#1103; &#1073;&#1080;&#1079;&#1085;&#1077;&#1089;&#1072;. &#1041;&#1083;&#1072;&#1075;&#1086;&#1076;&#1072;&#1088;&#1103; &#1101;&#1090;&#1086;&#1084;&#1091; &#1082;&#1083;&#1080;&#1077;&#1085;&#1090;&#1091; &#1087;&#1088;&#1086;&#1097;&#1077; &#1087;&#1088;&#1080;&#1085;&#1103;&#1090;&#1100; &#1088;&#1077;&#1096;&#1077;&#1085;&#1080;&#1077; &#1080; &#1086;&#1089;&#1090;&#1072;&#1074;&#1080;&#1090;&#1100; &#1079;&#1072;&#1103;&#1074;&#1082;&#1091;.
+      </div>
+      <div class="why-tags">
+        <div class="why-tag"><div class="why-tag-icon">&#11088;</div><p>&#1059;&#1085;&#1080;&#1082;&#1072;&#1083;&#1100;&#1085;&#1099;&#1081; &#1076;&#1080;&#1079;&#1072;&#1081;&#1085; &#1087;&#1086;&#1076; &#1074;&#1072;&#1096; &#1073;&#1080;&#1079;&#1085;&#1077;&#1089;</p></div>
+        <div class="why-tag"><div class="why-tag-icon">&#128241;</div><p>&#1040;&#1076;&#1072;&#1087;&#1090;&#1080;&#1074;&#1085;&#1086;&#1089;&#1090;&#1100; &#1087;&#1086;&#1076; &#1083;&#1102;&#1073;&#1086;&#1077; &#1091;&#1089;&#1090;&#1088;&#1086;&#1081;&#1089;&#1090;&#1074;&#1086;</p></div>
+        <div class="why-tag"><div class="why-tag-icon">&#9881;</div><p>&#1040;&#1076;&#1084;&#1080;&#1085;-&#1087;&#1072;&#1085;&#1077;&#1083;&#1100; &#1076;&#1083;&#1103; &#1091;&#1087;&#1088;&#1072;&#1074;&#1083;&#1077;&#1085;&#1080;&#1103;</p></div>
+        <div class="why-tag"><div class="why-tag-icon">&#128336;</div><p>&#1057;&#1088;&#1086;&#1082; &#8212; 7&#8209;14 &#1076;&#1085;&#1077;&#1081;</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOR WHO -->
+
+<section>
+  <div class="container">
+    <p class="section-label reveal">&#1044;&#1083;&#1103; &#1082;&#1086;&#1075;&#1086;</p>
+    <h2 class="section-title reveal">&#1050;&#1086;&#1084;&#1091; <em>&#1087;&#1086;&#1076;&#1086;&#1081;&#1076;&#1105;&#1090;</em></h2>
+    <div class="forwhom-grid">
+      <div class="forwhom-card reveal"><div class="fw-icon">&#128188;</div><div class="fw-text"><h3>&#1069;&#1082;&#1089;&#1087;&#1077;&#1088;&#1090;&#1099;</h3><p>&#1050;&#1090;&#1086; &#1093;&#1086;&#1095;&#1077;&#1090; &#1074;&#1099;&#1075;&#1083;&#1103;&#1076;&#1077;&#1090;&#1100; &#1087;&#1088;&#1086;&#1092;&#1077;&#1089;&#1089;&#1080;&#1086;&#1085;&#1072;&#1083;&#1100;&#1085;&#1086; &#1074; &#1080;&#1085;&#1090;&#1077;&#1088;&#1085;&#1077;&#1090;&#1077;</p></div></div>
+      <div class="forwhom-card reveal"><div class="fw-icon">&#128133;</div><div class="fw-text"><h3>&#1057;&#1072;&#1083;&#1086;&#1085;&#1099; &#1080; &#1084;&#1072;&#1089;&#1090;&#1077;&#1088;&#1072;</h3><p>&#1050;&#1086;&#1084;&#1091; &#1074;&#1072;&#1078;&#1085;&#1086; &#1079;&#1072;&#1087;&#1080;&#1089;&#1099;&#1074;&#1072;&#1090;&#1100; &#1082;&#1083;&#1080;&#1077;&#1085;&#1090;&#1086;&#1074; &#1086;&#1085;&#1083;&#1072;&#1081;&#1085;</p></div></div>
+      <div class="forwhom-card reveal"><div class="fw-icon">&#127970;</div><div class="fw-text"><h3>&#1041;&#1080;&#1079;&#1085;&#1077;&#1089; &#1091;&#1089;&#1083;&#1091;&#1075;</h3><p>&#1043;&#1076;&#1077; &#1074;&#1072;&#1078;&#1085;&#1086; &#1076;&#1086;&#1074;&#1077;&#1088;&#1080;&#1077; &#1080; &#1087;&#1077;&#1088;&#1074;&#1086;&#1077; &#1074;&#1087;&#1077;&#1095;&#1072;&#1090;&#1083;&#1077;&#1085;&#1080;&#1077;</p></div></div>
+      <div class="forwhom-card reveal"><div class="fw-icon">&#128172;</div><div class="fw-text"><h3>&#1059;&#1089;&#1090;&#1072;&#1083;&#1080; &#1086;&#1090; &#1087;&#1077;&#1088;&#1077;&#1087;&#1080;&#1089;&#1086;&#1082;</h3><p>&#1058;&#1077;, &#1082;&#1090;&#1086; &#1093;&#1086;&#1095;&#1077;&#1090; &#1087;&#1086;&#1088;&#1103;&#1076;&#1086;&#1082; &#1074;&#1084;&#1077;&#1089;&#1090;&#1086; &#1095;&#1072;&#1089;&#1086;&#1074; &#1074; &#1095;&#1072;&#1090;&#1072;&#1093;</p></div></div>
+      <div class="forwhom-card reveal"><div class="fw-icon">&#9889;</div><div class="fw-text"><h3>&#1061;&#1086;&#1090;&#1103;&#1090; &#1073;&#1099;&#1089;&#1090;&#1088;&#1099;&#1093; &#1088;&#1077;&#1096;&#1077;&#1085;&#1080;&#1081;</h3><p>&#1050;&#1086;&#1084;&#1091; &#1074;&#1072;&#1078;&#1085;&#1086;, &#1095;&#1090;&#1086;&#1073;&#1099; &#1082;&#1083;&#1080;&#1077;&#1085;&#1090;&#1099; &#1073;&#1099;&#1089;&#1090;&#1088;&#1077;&#1077; &#1087;&#1088;&#1080;&#1085;&#1080;&#1084;&#1072;&#1083;&#1080; &#1088;&#1077;&#1096;&#1077;&#1085;&#1080;&#1077;</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+
+<section id="faq">
+  <div class="container">
+    <p class="section-label reveal">FAQ</p>
+    <h2 class="section-title reveal">&#1063;&#1072;&#1089;&#1090;&#1099;&#1077; <em>&#1074;&#1086;&#1087;&#1088;&#1086;&#1089;&#1099;</em></h2>
+    <div class="faq-list reveal">
+      <div class="faq-item"><div class="faq-q"><span>&#1057;&#1082;&#1086;&#1083;&#1100;&#1082;&#1086; &#1074;&#1088;&#1077;&#1084;&#1077;&#1085;&#1080; &#1079;&#1072;&#1085;&#1080;&#1084;&#1072;&#1077;&#1090; &#1089;&#1086;&#1079;&#1076;&#1072;&#1085;&#1080;&#1077; &#1089;&#1072;&#1081;&#1090;&#1072;?</span><div class="faq-arrow">&#8964;</div></div><div class="faq-a"><div class="faq-a-inner">&#1054;&#1090; 7 &#1076;&#1086; 14 &#1076;&#1085;&#1077;&#1081; &#1074; &#1079;&#1072;&#1074;&#1080;&#1089;&#1080;&#1084;&#1086;&#1089;&#1090;&#1080; &#1086;&#1090; &#1089;&#1083;&#1086;&#1078;&#1085;&#1086;&#1089;&#1090;&#1080; &#1087;&#1088;&#1086;&#1077;&#1082;&#1090;&#1072;.</div></div></div>
+      <div class="faq-item"><div class="faq-q"><span>&#1053;&#1091;&#1078;&#1085;&#1086; &#1083;&#1080; &#1084;&#1085;&#1077; &#1089;&#1072;&#1084;&#1086;&#1084;&#1091; &#1088;&#1072;&#1079;&#1073;&#1080;&#1088;&#1072;&#1090;&#1100;&#1089;&#1103; &#1074; &#1089;&#1072;&#1081;&#1090;&#1072;&#1093;?</span><div class="faq-arrow">&#8964;</div></div><div class="faq-a"><div class="faq-a-inner">&#1053;&#1077;&#1090;, &#1074;&#1089;&#1105; &#1076;&#1077;&#1083;&#1072;&#1102; &#1087;&#1086;&#1076; &#1082;&#1083;&#1102;&#1095;. &#1042;&#1072;&#1084; &#1085;&#1077; &#1085;&#1091;&#1078;&#1085;&#1086; &#1085;&#1080;&#1095;&#1077;&#1075;&#1086; &#1085;&#1072;&#1089;&#1090;&#1088;&#1072;&#1080;&#1074;&#1072;&#1090;&#1100; &#1080;&#1083;&#1080; &#1087;&#1086;&#1085;&#1080;&#1084;&#1072;&#1090;&#1100; &#1074; &#1090;&#1077;&#1093;&#1085;&#1080;&#1095;&#1077;&#1089;&#1082;&#1086;&#1081; &#1095;&#1072;&#1089;&#1090;&#1080;.</div></div></div>
+      <div class="faq-item"><div class="faq-q"><span>&#1057;&#1072;&#1081;&#1090; &#1073;&#1091;&#1076;&#1077;&#1090; &#1088;&#1072;&#1073;&#1086;&#1090;&#1072;&#1090;&#1100; &#1085;&#1072; &#1090;&#1077;&#1083;&#1077;&#1092;&#1086;&#1085;&#1077;?</span><div class="faq-arrow">&#8964;</div></div><div class="faq-a"><div class="faq-a-inner">&#1044;&#1072;, &#1089;&#1072;&#1081;&#1090; &#1072;&#1076;&#1072;&#1087;&#1090;&#1080;&#1088;&#1091;&#1077;&#1090;&#1089;&#1103; &#1087;&#1086;&#1076; &#1090;&#1077;&#1083;&#1077;&#1092;&#1086;&#1085;, &#1087;&#1083;&#1072;&#1085;&#1096;&#1077;&#1090; &#1080; &#1082;&#1086;&#1084;&#1087;&#1100;&#1102;&#1090;&#1077;&#1088;.</div></div></div>
+      <div class="faq-item"><div class="faq-q"><span>&#1052;&#1086;&#1078;&#1085;&#1086; &#1083;&#1080; &#1073;&#1091;&#1076;&#1077;&#1090; &#1087;&#1086;&#1090;&#1086;&#1084; &#1095;&#1090;&#1086;-&#1090;&#1086; &#1080;&#1079;&#1084;&#1077;&#1085;&#1080;&#1090;&#1100; &#1085;&#1072; &#1089;&#1072;&#1081;&#1090;&#1077;?</span><div class="faq-arrow">&#8964;</div></div><div class="faq-a"><div class="faq-a-inner">&#1044;&#1072;, &#1095;&#1077;&#1088;&#1077;&#1079; &#1072;&#1076;&#1084;&#1080;&#1085;-&#1087;&#1072;&#1085;&#1077;&#1083;&#1100; &#1074;&#1099; &#1089;&#1084;&#1086;&#1078;&#1077;&#1090;&#1077; &#1088;&#1077;&#1076;&#1072;&#1082;&#1090;&#1080;&#1088;&#1086;&#1074;&#1072;&#1090;&#1100; &#1091;&#1089;&#1083;&#1091;&#1075;&#1080;, &#1094;&#1077;&#1085;&#1099; &#1080; &#1073;&#1072;&#1079;&#1086;&#1074;&#1091;&#1102; &#1080;&#1085;&#1092;&#1086;&#1088;&#1084;&#1072;&#1094;&#1080;&#1102;.</div></div></div>
+      <div class="faq-item"><div class="faq-q"><span>&#1063;&#1090;&#1086; &#1085;&#1091;&#1078;&#1085;&#1086; &#1076;&#1083;&#1103; &#1085;&#1072;&#1095;&#1072;&#1083;&#1072; &#1088;&#1072;&#1073;&#1086;&#1090;&#1099;?</span><div class="faq-arrow">&#8964;</div></div><div class="faq-a"><div class="faq-a-inner">&#1044;&#1086;&#1089;&#1090;&#1072;&#1090;&#1086;&#1095;&#1085;&#1086; &#1088;&#1072;&#1089;&#1089;&#1082;&#1072;&#1079;&#1072;&#1090;&#1100; &#1086; &#1089;&#1074;&#1086;&#1105;&#1084; &#1073;&#1080;&#1079;&#1085;&#1077;&#1089;&#1077;, &#1091;&#1089;&#1083;&#1091;&#1075;&#1072;&#1093; &#1080; &#1087;&#1088;&#1080;&#1084;&#1077;&#1088;&#1072;&#1093; &#1088;&#1072;&#1073;&#1086;&#1090;.</div></div></div>
+      <div class="faq-item"><div class="faq-q"><span>&#1059; &#1084;&#1077;&#1085;&#1103; &#1085;&#1077;&#1090; &#1089;&#1090;&#1088;&#1091;&#1082;&#1090;&#1091;&#1088;&#1099; &#1080; &#1080;&#1076;&#1077;&#1080; &#8212; &#1101;&#1090;&#1086; &#1087;&#1088;&#1086;&#1073;&#1083;&#1077;&#1084;&#1072;?</span><div class="faq-arrow">&#8964;</div></div><div class="faq-a"><div class="faq-a-inner">&#1053;&#1077;&#1090;, &#1103; &#1087;&#1086;&#1084;&#1086;&#1075;&#1072;&#1102; &#1087;&#1088;&#1086;&#1076;&#1091;&#1084;&#1072;&#1090;&#1100; &#1089;&#1090;&#1088;&#1091;&#1082;&#1090;&#1091;&#1088;&#1091; &#1080; &#1087;&#1086;&#1076;&#1072;&#1095;&#1091; &#1089;&#1072;&#1081;&#1090;&#1072; &#1087;&#1086;&#1076; &#1074;&#1072;&#1096; &#1073;&#1080;&#1079;&#1085;&#1077;&#1089;.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+
+<section class="cta-section" id="cta">
+  <div class="cta-inner">
+    <h2>&#1043;&#1086;&#1090;&#1086;&#1074;&#1099; &#1089;&#1076;&#1077;&#1083;&#1072;&#1090;&#1100; &#1089;&#1072;&#1081;&#1090; &#1076;&#1083;&#1103; <em>&#1074;&#1072;&#1096;&#1077;&#1075;&#1086; &#1073;&#1080;&#1079;&#1085;&#1077;&#1089;&#1072;?</em></h2>
+    <p>&#1054;&#1073;&#1089;&#1091;&#1076;&#1080;&#1084; &#1074;&#1072;&#1096; &#1087;&#1088;&#1086;&#1077;&#1082;&#1090; &#1080; &#1089;&#1086;&#1079;&#1076;&#1072;&#1076;&#1080;&#1084; &#1089;&#1072;&#1081;&#1090;, &#1082;&#1086;&#1090;&#1086;&#1088;&#1099;&#1081; &#1073;&#1091;&#1076;&#1077;&#1090; &#1087;&#1086;&#1085;&#1103;&#1090;&#1085;&#1086; &#1087;&#1086;&#1082;&#1072;&#1079;&#1099;&#1074;&#1072;&#1090;&#1100; &#1074;&#1072;&#1096; &#1073;&#1080;&#1079;&#1085;&#1077;&#1089; &#1080; &#1087;&#1086;&#1084;&#1086;&#1075;&#1072;&#1090;&#1100; &#1087;&#1086;&#1083;&#1091;&#1095;&#1072;&#1090;&#1100; &#1082;&#1083;&#1080;&#1077;&#1085;&#1090;&#1086;&#1074;</p>
+    <div class="cta-btns">
+      <a href="https://wa.me/79637983813?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D1%85%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%20%D1%81%D0%B0%D0%B9%D1%82"
+         id="ctaWa" class="btn-white" target="_blank" rel="noopener">&#1054;&#1073;&#1089;&#1091;&#1076;&#1080;&#1090;&#1100; &#1087;&#1088;&#1086;&#1077;&#1082;&#1090;</a>
+      <a href="https://instagram.com/yusufffova"
+         id="ctaIg" class="btn-outline-white" target="_blank" rel="noopener">Instagram</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-mark">
+      <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="1" y="1" width="6" height="6" rx="1.5" fill="#FDFAF6" opacity="0.9"/>
+        <rect x="9" y="1" width="6" height="6" rx="1.5" fill="#A8886A"/>
+        <rect x="1" y="9" width="6" height="6" rx="1.5" fill="#A8886A"/>
+        <rect x="9" y="9" width="6" height="6" rx="1.5" fill="#FDFAF6" opacity="0.9"/>
+      </svg>
+    </div>
+    <div class="footer-links">
+      <a href="https://instagram.com/yusufffova" id="footerIg" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://wa.me/79637983813?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D1%85%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%20%D1%81%D0%B0%D0%B9%D1%82" id="footerWa" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+    <span class="footer-copy">&copy; 2025</span>
+  </div>
+</footer>
+
+<!-- ADMIN PANEL -->
+
+<div class="admin-overlay" id="adminOverlay">
+  <div class="admin-panel">
+    <h2>&#1040;&#1076;&#1084;&#1080;&#1085;-&#1087;&#1072;&#1085;&#1077;&#1083;&#1100;</h2>
+    <p class="admin-sub">&#1059;&#1087;&#1088;&#1072;&#1074;&#1083;&#1077;&#1085;&#1080;&#1077; &#1089;&#1089;&#1099;&#1083;&#1082;&#1072;&#1084;&#1080;</p>
+    <div class="admin-field">
+      <label>WhatsApp (&#1085;&#1086;&#1084;&#1077;&#1088; &#1073;&#1077;&#1079; +)</label>
+      <input type="text" id="adminWa" placeholder="79637983813">
+    </div>
+    <div class="admin-field">
+      <label>Instagram (@username)</label>
+      <input type="text" id="adminIg" placeholder="yusufffova">
+    </div>
+    <div class="admin-actions">
+      <button class="admin-save" id="adminSaveBtn">&#1057;&#1086;&#1093;&#1088;&#1072;&#1085;&#1080;&#1090;&#1100;</button>
+      <button class="admin-close-btn" id="adminCloseBtn">&#1047;&#1072;&#1082;&#1088;&#1099;&#1090;&#1100;</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var MSG = '?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D1%85%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%20%D1%81%D0%B0%D0%B9%D1%82';
+
+  /* ─── КЛЮЧЕВОЕ ИСПРАВЛЕНИЕ: добавляем класс на <html>
+     Только после этого CSS скрывает .reveal элементы.
+     Если JS не загрузится — всё видно сразу. ─── */
+  document.documentElement.classList.add('js-ready');
+
+  var els = document.querySelectorAll('.reveal');
+
+  function showAll() {
+    for (var i = 0; i < els.length; i++) {
+      els[i].classList.add('visible');
+    }
+  }
+
+  /* Показываем всё через 400ms — как страховка */
+  var fallbackTimer = setTimeout(showAll, 400);
+
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.05, rootMargin: '0px 0px -20px 0px' });
+
+    for (var i = 0; i < els.length; i++) {
+      io.observe(els[i]);
+    }
+  } else {
+    clearTimeout(fallbackTimer);
+    showAll();
+  }
+
+  /* ─── FAQ ─── */
+  var faqItems = document.querySelectorAll('.faq-item');
+  for (var f = 0; f < faqItems.length; f++) {
+    (function (item) {
+      var q = item.querySelector('.faq-q');
+      if (!q) return;
+      q.addEventListener('click', function () {
+        var wasOpen = item.classList.contains('open');
+        for (var k = 0; k < faqItems.length; k++) faqItems[k].classList.remove('open');
+        if (!wasOpen) item.classList.add('open');
+      });
+    })(faqItems[f]);
+  }
+
+  /* ─── ADMIN (5 кликов по логотипу) ─── */
+  var trigger = document.getElementById('adminTrigger');
+  var overlay = document.getElementById('adminOverlay');
+  var n = 0, t;
+
+  trigger.addEventListener('click', function () {
+    n++;
+    clearTimeout(t);
+    t = setTimeout(function () { n = 0; }, 800);
+    if (n >= 5) {
+      n = 0;
+      var s = {};
+      try { s = JSON.parse(localStorage.getItem('milana_links') || '{}'); } catch (e) {}
+      document.getElementById('adminWa').value = s.wa || '79637983813';
+      document.getElementById('adminIg').value = s.ig || 'yusufffova';
+      overlay.classList.add('active');
+    }
+  });
+
+  document.getElementById('adminCloseBtn').addEventListener('click', function () {
+    overlay.classList.remove('active');
+  });
+  overlay.addEventListener('click', function (e) {
+    if (e.target === overlay) overlay.classList.remove('active');
+  });
+
+  document.getElementById('adminSaveBtn').addEventListener('click', function () {
+    var wa = document.getElementById('adminWa').value.trim().replace(/\+/g, '');
+    var ig = document.getElementById('adminIg').value.trim().replace(/@/g, '');
+    try { localStorage.setItem('milana_links', JSON.stringify({ wa: wa, ig: ig })); } catch (e) {}
+    applyLinks(wa, ig);
+    overlay.classList.remove('active');
+  });
+
+  function applyLinks(wa, ig) {
+    if (wa) {
+      var waUrl = 'https://wa.me/' + wa + MSG;
+      ['heroWa', 'ctaWa', 'footerWa', 'navWa'].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) el.href = waUrl;
+      });
+    }
+    if (ig) {
+      var igUrl = 'https://instagram.com/' + ig;
+      ['ctaIg', 'footerIg'].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) el.href = igUrl;
+      });
+    }
+  }
+
+  try {
+    var sv = JSON.parse(localStorage.getItem('milana_links') || '{}');
+    if (sv.wa || sv.ig) applyLinks(sv.wa, sv.ig);
+  } catch (e) {}
+})();
+  /* ─── CAROUSEL ─── */
+  (function () {
+
+    /* Каждый слайд — свой файл, свой класс, своё название */
+    var SLIDES = [
+      { src: 'case1.jpg', cls: 'c1', num: '01', title: '\u041b\u0438\u0447\u043d\u044b\u0439 \u0431\u0440\u0435\u043d\u0434 \u2014 Momentum' },
+      { src: 'case2.jpg', cls: 'c2', num: '02', title: '\u0410\u043b\u044c\u0431\u0438\u043d\u0430 \u0422\u0435\u043b\u044c\u043c\u0430\u043d\u043d' },
+      { src: 'case3.jpg', cls: 'c3', num: '03', title: '\u0410\u043c\u0438\u043d\u0430 \u2014 \u043a\u043e\u0441\u043c\u0435\u0442\u043e\u043b\u043e\u0433' },
+      { src: 'case4.jpg', cls: 'c4', num: '04', title: '\u0420\u0430\u0439\u0441\u0430\u0442 \u2014 \u043f\u0441\u0438\u0445\u043e\u043b\u043e\u0433' },
+      { src: 'case5.jpg', cls: 'c5', num: '05', title: '\u0410\u043b\u0438\u043d\u0430 \u0428\u0435\u0441\u0442\u043e\u043f\u0430\u043b\u043e\u0432\u0430' },
+      { src: 'case6.jpg', cls: 'c6', num: '06', title: '\u0420\u0435\u0430\u043b\u044c\u043d\u044b\u0439 WB \u2014 \u043a\u0443\u0440\u0441' },
+      { src: 'case7.jpg', cls: 'c7', num: '07', title: '\u0411\u043e\u043b\u044c\u0448\u0435, \u0447\u0435\u043c SMM' }
+    ];
+
+    var track = document.getElementById('carouselTrack');
+    var prevBtn = document.getElementById('prevBtn');
+    var nextBtn = document.getElementById('nextBtn');
+    var dotsWrap = document.getElementById('carouselDots');
+    if (!track) return;
+
+    /* Build cards from SLIDES array — каждая карточка уникальна */
+    SLIDES.forEach(function (s) {
+      var card = document.createElement('div');
+      card.className = 'case-card ' + s.cls;
+
+      var img = document.createElement('img');
+      img.src = s.src;
+      img.alt = s.title;
+      img.loading = 'lazy';
+      img.onerror = function () { this.style.display = 'none'; };
+      card.appendChild(img);
+
+      var lbl = document.createElement('div');
+      lbl.className = 'case-label';
+      lbl.innerHTML =
+        '<div class="case-label-num">\u041a\u0435\u0439\u0441 ' + s.num + '</div>' +
+        '<div class="case-label-title">' + s.title + '</div>';
+      card.appendChild(lbl);
+      track.appendChild(card);
+    });
+
+    var cards = track.querySelectorAll('.case-card');
+    var total = cards.length;
+    var current = 0;
+    var gap = 20;
+
+    function getCardW() {
+      return cards[0] ? cards[0].offsetWidth : 300;
+    }
+
+    function buildDots() {
+      dotsWrap.innerHTML = '';
+      for (var i = 0; i < total; i++) {
+        (function(idx) {
+          var d = document.createElement('div');
+          d.className = 'dot' + (idx === 0 ? ' active' : '');
+          d.addEventListener('click', function () { goTo(idx); });
+          dotsWrap.appendChild(d);
+        })(i);
+      }
+    }
+
+    function updateUI() {
+      var dots = dotsWrap.querySelectorAll('.dot');
+      for (var i = 0; i < dots.length; i++) {
+        dots[i].className = 'dot' + (i === current ? ' active' : '');
+      }
+      prevBtn.disabled = current === 0;
+      nextBtn.disabled = current === total - 1;
+    }
+
+    function goTo(idx) {
+      if (idx < 0) idx = 0;
+      if (idx > total - 1) idx = total - 1;
+      current = idx;
+      var offset = current * (getCardW() + gap);
+      track.style.transform = 'translateX(-' + offset + 'px)';
+      updateUI();
+    }
+
+    prevBtn.addEventListener('click', function () { goTo(current - 1); });
+    nextBtn.addEventListener('click', function () { goTo(current + 1); });
+
+    /* Touch swipe */
+    var touchStartX = 0;
+    track.parentElement.addEventListener('touchstart', function (e) {
+      touchStartX = e.touches[0].clientX;
+    }, { passive: true });
+    track.parentElement.addEventListener('touchend', function (e) {
+      var dx = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(dx) > 50) goTo(dx < 0 ? current + 1 : current - 1);
+    }, { passive: true });
+
+    /* Mouse drag */
+    var mouseStartX = 0, dragging = false;
+    track.parentElement.addEventListener('mousedown', function (e) {
+      dragging = true; mouseStartX = e.clientX;
+      track.classList.add('no-transition');
+    });
+    document.addEventListener('mousemove', function (e) {
+      if (!dragging) return;
+      var offset = current * (getCardW() + gap) - (e.clientX - mouseStartX);
+      track.style.transform = 'translateX(-' + offset + 'px)';
+    });
+    document.addEventListener('mouseup', function (e) {
+      if (!dragging) return;
+      dragging = false;
+      track.classList.remove('no-transition');
+      var dx = e.clientX - mouseStartX;
+      if (Math.abs(dx) > 60) goTo(dx < 0 ? current + 1 : current - 1);
+      else goTo(current);
+    });
+
+    window.addEventListener('resize', function () { goTo(current); });
+
+    buildDots();
+    goTo(0);
+  })();
+
+</script>
+
+</body>
+</html>
